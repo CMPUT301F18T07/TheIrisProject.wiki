@@ -79,3 +79,121 @@
 </tr>
 </tbody>
 </table>
+
+<table name="01.01.02">
+<thead>
+<tr>
+<th>TYPE</th>
+<th>DESCRIPTION</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>01.01.02</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Problem Title Validation</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient, I want the maximum length of the task title to be at least 30 characters.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When patient presses a key</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The title field is focused and key pressed</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Stops all keyboard input after 30 characters</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Patient focueses on title field</li> 
+<li>Patient enters keyboard input</li>
+<li>Title validation function is called and checks if title length <= 30</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td>
+Invalid Title Exception: App does not handle anymore keypresses until title length <= 29</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.01.01">01.01.01</a>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table name="01.01.03">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>01.01.03</td></tr>
+<tr>
+<td>Name</td>
+<td>Problem Description Validation</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient, I want the maximum length of the task description to be at least 300 characters</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When the patient enters a keyboard input</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The description field is focused and key pressed </td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>The description field stops all text input after 300 characters</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Patient focuses description field for their problem</li> 
+<li>Patient enters keyboard input into field</li>
+<li>Description validation function is called and checks if the text within the field is <= 300</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td>
+Invalid Description Exception: App does not handle anymore keypresses until title length <= 299</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.01.01">01.01.01</a>
+</td>
+</tr>
+</tbody>
+</table>
