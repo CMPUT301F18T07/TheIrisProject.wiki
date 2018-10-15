@@ -74,7 +74,7 @@
 <tr>
 <td>Includes</td>
 <td>
-<a href="#01.01.02">Use Case 2</a> and <a href="#01.01.03">Use Case 3</a>
+<a href="#01.01.02">01.01.02</a> and <a href="#01.01.03">01.01.03</a>
 </td>
 </tr>
 </tbody>
@@ -193,6 +193,173 @@ Invalid Description Exception: App does not handle anymore keypresses until titl
 <td>Includes</td>
 <td>
 <a href="#01.01.01">01.01.01</a>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table name="01.02.01">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>01.02.01</td></tr>
+<tr>
+<td>Name</td>
+<td>Problems List</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient, Care Provider</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient, I want to keep track of my problems. As a Care provider, I would like to see the problems of all my patients.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When an actor clicks on "View problems" button</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The "View Problem" button is clicked</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Actor is given a View of Problem Lists</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Actor clicks on "View Problem" button</li> 
+<li>App starts new Problem List Activity</li>
+<li>App attaches problems to Problem List Activity and presents it</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td>
+Connection Failed Exception: Unable to retrieve problems from database, so load nothing</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.03.01">01.03.01</a> and <a href="#01.04.01">01.04.01</a>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table name="01.03.01">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>01.03.01</td></tr>
+<tr>
+<td>Name</td>
+<td>Edit Problems</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient, I want to update my problems</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When an patient clicks on "Edit problems" button</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The "Edit Problem" button is clicked</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Patient updates database with new problem information</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Patient clicks on "Edit Problem" button</li> 
+<li>App displays form for Patient to edit</li>
+<li>Patient clicks "Save Edit" button and updates database and list</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td>
+Connection Failed Exception: Unable to connect to database, do nothing</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.02.01">01.02.01</a>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table name="01.04.01">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>01.04.01</td></tr>
+<tr>
+<td>Name</td>
+<td>Delete Problem</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient, I want to delete my problems.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When an actor clicks on "Delete Problems" button</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>The "Delete Problem" button is clicked</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Problem is deleted from list and updates database</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Actor clicks on "Delete Problem" button</li> 
+<li>App sends information to database and updates list by calling database</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td>
+Connection Failed Exception: Unable to connect to database, so do nothing until connection is established</td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.02.01">01.02.01</a>
 </td>
 </tr>
 </tbody>
