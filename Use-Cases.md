@@ -364,3 +364,114 @@ Connection Failed Exception: Unable to connect to database, so do nothing until 
 </tr>
 </tbody>
 </table>
+
+<table name="01.05.01">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>01.05.01</td></tr>
+<tr>
+<td>Name</td>
+<td>Add Records to Problem</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient I want to add records (photos, locations, comments) to problems.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>When an actor clicks on "Add Record" button</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>Problem to be associated with record exists.</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>Record is added to list of records associated with problem.</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td><ol>
+<li>Actor clicks on "Add Record" button</li> 
+<li>Form to add record opens, with ability to set title, description, photos, and geo-location</li>
+<li>Actor enters information; title and description are validated using <a href="#01.01.02">01.01.02</a> and <a href="#01.01.03">01.01.03</a>, respectively
+<li>Actor clicks save button</li>
+<li>App uses data to create Record and add it to Problem's Record list</li>
+<li>Actor is returned to Problem page</li>
+</ol></td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+<a href="#01.01.02">01.01.02</a>, <a href="#01.01.03">01.01.03</a>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table name="02.01.01">
+<thead>
+<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
+</thead>
+<tbody>
+<tr><td>ID</td><td>02.0.1.01</td></tr>
+<tr>
+<td>Name</td>
+<td>View all Records Associated with Problem</td>
+</tr>
+<tr>
+<td>Actors</td>
+<td>Patient, Care Provider</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>As a patient or care provider, I want to view all the records for a given problem, including its title, description, photo, etc.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>Precondition</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>Postcondition</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>Basic Flow</td>
+<td>
+TODO
+</td>
+</tr>
+<tr>
+<td>Alternative Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Exception Flow</td>
+<td></td>
+</tr>
+<tr>
+<td>Includes</td>
+<td>
+TODO
+</td>
+</tr>
+</tbody>
+</table>
