@@ -310,176 +310,44 @@ Connection Failed Exception: Unable to connect to database, do nothing</td>
 </tbody>
 </table>
 
-<table name="01.04.01">
-<thead>
-<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
-</thead>
-<tbody>
-<tr><td>ID</td><td>01.04.01</td></tr>
-<tr>
-<td>Name</td>
-<td>Delete Problem</td>
-</tr>
-<tr>
-<td>Actors</td>
-<td>Patient</td>
-</tr>
-<tr>
-<td>Goal</td>
-<td>As a patient, I want to delete my problems.</td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td>When an actor clicks on "Delete Problems" button</td>
-</tr>
-<tr>
-<td>Precondition</td>
-<td>The "Delete Problem" button is clicked</td>
-</tr>
-<tr>
-<td>Postcondition</td>
-<td>Problem is deleted from list and updates database</td>
-</tr>
-<tr>
-<td>Basic Flow</td>
-<td><ol>
-<li>Actor clicks on "Delete Problem" button</li> 
-<li>App sends information to database and updates list by calling database</li>
-</ol></td>
-</tr>
-<tr>
-<td>Alternative Flow</td>
-<td></td>
-</tr>
-<tr>
-<td>Exception Flow</td>
-<td>
-Connection Failed Exception: Unable to connect to database, so do nothing until connection is established</td>
-</tr>
-<tr>
-<td>Includes</td>
-<td>
-<a href="#01.02.01">01.02.01</a>
-</td>
-</tr>
-</tbody>
-</table>
-
-<table name="01.05.01">
-<thead>
-<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
-</thead>
-<tbody>
-<tr><td>ID</td><td>01.05.01</td></tr>
-<tr>
-<td>Name</td>
-<td>Add Records to Problem</td>
-</tr>
-<tr>
-<td>Actors</td>
-<td>Patient</td>
-</tr>
-<tr>
-<td>Goal</td>
-<td>As a patient I want to add records (photos, locations, comments) to problems.</td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td>When an actor clicks on "Add Record" button</td>
-</tr>
-<tr>
-<td>Precondition</td>
-<td>Problem to be associated with record exists.</td>
-</tr>
-<tr>
-<td>Postcondition</td>
-<td>Record is added to list of records associated with problem.</td>
-</tr>
-<tr>
-<td>Basic Flow</td>
-<td><ol>
-<li>Actor clicks on "Add Record" button</li> 
-<li>Form to add record opens, with ability to set title, description, photos, and geo-location</li>
-<li>Actor enters information; title and description are validated using <a href="#01.01.02">01.01.02</a> and <a href="#01.01.03">01.01.03</a>, respectively
-<li>Actor clicks save button</li>
-<li>App uses data to create Record and add it to Problem's Record list</li>
-<li>Actor is returned to Problem page</li>
-</ol></td>
-</tr>
-<tr>
-<td>Alternative Flow</td>
-<td></td>
-</tr>
-<tr>
-<td>Exception Flow</td>
-<td></td>
-</tr>
-<tr>
-<td>Includes</td>
-<td>
-<a href="#01.01.02">01.01.02</a>, <a href="#01.01.03">01.01.03</a>
-</td>
-</tr>
-</tbody>
-</table>
-
-<table name="02.01.01">
-<thead>
-<tr><th>TYPE</th><th>DESCRIPTION</th></tr>
-</thead>
-<tbody>
-<tr><td>ID</td><td>02.0.1.01</td></tr>
-<tr>
-<td>Name</td>
-<td>View all Records Associated with Problem</td>
-</tr>
-<tr>
-<td>Actors</td>
-<td>Patient, Care Provider</td>
-</tr>
-<tr>
-<td>Goal</td>
-<td>As a patient or care provider, I want to view all the records for a given problem, including its title, description, photo, etc.</td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td>TODO</td>
-</tr>
-<tr>
-<td>Precondition</td>
-<td>TODO</td>
-</tr>
-<tr>
-<td>Postcondition</td>
-<td>TODO</td>
-</tr>
-<tr>
-<td>Basic Flow</td>
-<td>
-TODO
-</td>
-</tr>
-<tr>
-<td>Alternative Flow</td>
-<td></td>
-</tr>
-<tr>
-<td>Exception Flow</td>
-<td></td>
-</tr>
-<tr>
-<td>Includes</td>
-<td>
-TODO
-</td>
-</tr>
-</tbody>
-</table>
-
 | **TYPE** | **DESCRIPTION** |
-|--|--|
-|--|--|
-|--|--|
-|--|--|
-|--|--|
-|--|--|
+| --- | --- |
+| ID | 01.04.01 |
+| Name | Delete Problem |
+| Actors | Patient |
+| Goal | As a patient, I want to delete my problems. |
+| Trigger | When an actor clicks on "Delete Problems" button |
+| Precondition | The "Delete Problem" button is clicked |
+| Postcondition | Problem is deleted from list and updates database |
+| Basic Flow | <ol><li>Actor clicks on "Delete Problem" button</li><li>App sends information to database and updates list by calling database</li></ol> |
+| Alternative Flow | |
+| Exception Flow | Connection Failed Exception: Unable to connect to database, so do nothing until connection is established
+| Includes | [01.02.01](#01.02.01) |
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|01.05.01|
+|Name|Add Records to Problem|
+|Actors|Patient|
+|Goal|As a patient I want to add records (photos, locations, comments) to problems.|
+|Trigger|When an actor clicks on "Add Record" button|
+|Precondition|Problem to be associated with record exists.|
+|Postcondition|Record is added to list of records associated with problem.|
+|Basic Flow| <ol><li>Actor clicks on "Add Record" button</li><li>Form to add record opens, with ability to set title, description, photos, and geo-location</li><li>Actor enters information; title and description are validated using [01.01.02](#01.01.02) and [01.01.03](#01.01.03), respectively</li><li>Actor clicks save button</li><li>App uses data to create Record and add it to Problem's Record list</li><li>Actor is returned to Problem page</li></ol>|
+|Alternative Flow||
+|Exception Flow||
+|Includes|[01.01.02](#01.01.02), [01.01.03](#01.01.03)|
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|02.0.1.01|
+|Name|View all Records Associated with Problem|
+|Actors|Patient, Care Provider|
+|Goal|As a patient or care provider, I want to view all the records for a given problem, including its title, description, photo, etc.|
+|Trigger|TODO|
+|Precondition|TODO|
+|Postcondition|TODO|
+|Basic Flow|TODO|
+|Alternative Flow||
+|Exception Flow||
+|Includes|TODO|
