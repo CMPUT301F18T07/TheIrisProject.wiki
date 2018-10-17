@@ -9,6 +9,8 @@
 
 ***
 
+<a name="01.01.01"></a>
+
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|01.01.01|
@@ -22,6 +24,8 @@
 |Alternative Flow|<ol><li>App provides simpler form that uses Android native camera to take a photo</li><li>Once a photo is taken, App asks if the photo is ok to submit<ul><li>If yes, goto step 3</li><li>If no, goto step 1</li></ul></li><li>Patient is redirected to the new problem page with the title formatted as "PatientName CurrentTime"</li></ol>|
 |Exception Flow|<ul><li>Invalid Form Exception: Patient is asked to fill out required fields</li><li>Camera Permission Exception: Patient is denied Alternative Flow and asked to enable camera permissions</li></ul>|
 |Includes|[01.01.02](#01.01.02) and [01.01.03](#01.01.03)|
+
+<a name="01.01.02"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
@@ -37,6 +41,8 @@
 |Exception Flow|Invalid Title Exception: App does not handle anymore keypresses until title length <= 29|
 |Includes|[01.01.01](#01.01.01)|
 
+<a name="01.01.03"></a>
+
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|01.01.03|
@@ -50,6 +56,8 @@
 |Alternative Flow||
 |Exception Flow|Invalid Description Exception: App does not handle anymore keypresses until title length <= 299|
 |Includes|[01.01.01](#01.01.01)|
+
+<a name="01.02.01"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
@@ -65,6 +73,8 @@
 |Exception Flow|Connection Failed Exception: Unable to retrieve problems from database, so load nothing|
 |Includes|[01.03.01](#01.03.01) and [01.04.01](#01.04.01)|
 
+<a name="01.03.01"></a>
+
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|01.03.01|
@@ -78,6 +88,8 @@
 |Alternative Flow||
 |Exception Flow|Connection Failed Exception: Unable to connect to database, do nothing|
 |Includes|[01.02.01](#01.02.01)|
+
+<a name="01.04.01"></a>
 
 | **TYPE** | **DESCRIPTION** |
 | --- | --- |
@@ -93,6 +105,8 @@
 | Exception Flow | Connection Failed Exception: Unable to connect to database, so do nothing until connection is established
 | Includes | [01.02.01](#01.02.01) |
 
+<a name="01.05.01"></a>
+
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|01.05.01|
@@ -106,6 +120,8 @@
 |Alternative Flow||
 |Exception Flow||
 |Includes|[01.01.02](#01.01.02), [01.01.03](#01.01.03)|
+
+<a name="02.01.01"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
