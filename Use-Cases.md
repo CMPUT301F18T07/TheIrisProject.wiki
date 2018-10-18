@@ -1,7 +1,5 @@
 **Task Basics**
 * [US 01.01.01](#01.01.01)
-* [US 01.01.02](#01.01.02)
-* [US 01.01.03](#01.01.03)
 * [US 01.02.01](#01.02.01)
 * [US 01.03.01](#01.03.01)
 * [US 01.04.01](#01.04.01)
@@ -20,49 +18,20 @@
 |Trigger|Patient clicks “Record Problem” (button).|
 |Precondition|Patient is registered with a care provider and has a problem|
 |Postcondition|A problem is created with status of "Issue"|
-|Basic Flow|<ol><li>App provides form for patient to enter “Title”, “Date Started”, “Description” and UI to add a photo(s)/location</li><li>While patient fills in information, form validates information by cases [01.01.02](01.01.02), [01.01.03](01.01.03)</li><li>Once form is valid, patient clicks submit button. Patient is redirected to the new problem page</li></ol>|
-|Alternative Flow|<ol><li>App provides simpler form that uses Android native camera to take a photo</li><li>Once a photo is taken, App asks if the photo is ok to submit<ul><li>If yes, goto step 3</li><li>If no, goto step 1</li></ul></li><li>Patient is redirected to the new problem page with the title formatted as "PatientName CurrentTime"</li></ol>|
-|Exception Flow|<ul><li>Invalid Form Exception: Patient is asked to fill out required fields</li><li>Camera Permission Exception: Patient is denied Alternative Flow and asked to enable camera permissions</li></ul>|
-|Includes|[01.01.02](#01.01.02) and [01.01.03](#01.01.03)|
-
-<a name="01.01.02"></a>
-
-|TYPE|DESCRIPTION|
-|--- |--- |
-|ID|01.01.02|
-|Name|Problem Title Validation|
-|Actors|Patient|
-|Goal|As a patient, I want the maximum length of the task title to be at least 30 characters.|
-|Trigger|When patient presses a key|
-|Precondition|The title field is focused and key pressed|
-|Postcondition|Stops all keyboard input after 30 characters|
-|Basic Flow|<ol><li>Patient focueses on title field</li><li>Patient enters keyboard input</li><li>Title validation function is called and checks if title length <= 30</li></ol>|
+|Basic Flow|<ol><li>App provides form for patient to enter “Title”, “Date Started”, “Description” and UI to add a photo(s)/location</li><li>Once form is valid, patient clicks submit button. Patient is redirected to the new problem page</li></ol>|
 |Alternative Flow||
-|Exception Flow|Invalid Title Exception: App does not handle anymore keypresses until title length <= 29|
-|Includes|[01.01.01](#01.01.01)|
-
-<a name="01.01.03"></a>
-
-|TYPE|DESCRIPTION|
-|--- |--- |
-|ID|01.01.03|
-|Name|Problem Description Validation|
-|Actors|Patient|
-|Goal|As a patient, I want the maximum length of the task description to be at least 300 characters|
-|Trigger|When the patient enters a keyboard input|
-|Precondition|The description field is focused and key pressed|
-|Postcondition|The description field stops all text input after 300 characters|
-|Basic Flow|<ol><li>Patient focuses description field for their problem</li><li>Patient enters keyboard input into field</li><li>Description validation function is called and checks if the text within the field is <= 300|
-|Alternative Flow||
-|Exception Flow|Invalid Description Exception: App does not handle anymore keypresses until title length <= 299|
-|Includes|[01.01.01](#01.01.01)|
+|Exception Flow|Invalid Form Exception: Patient is asked to fill out required fields|
+|Includes||
+|Extends||
+|Qualities|System responds within 1 second|
+|Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
 
 <a name="01.02.01"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|01.02.01|
-|Name|Problems List|
+|Name|List All Problems|
 |Actors|Patient, Care Provider|
 |Goal|As a patient, I want to keep track of my problems. As a Care provider, I would like to see the problems of all my patients.|
 |Trigger|When an actor clicks on "View problems" button|
@@ -71,7 +40,11 @@
 |Basic Flow|<ol><li>Actor clicks on "View Problem" button</li><li>App starts new Problem List Activity</li><li>App attaches problems to Problem List Activity and presents it|
 |Alternative Flow||
 |Exception Flow|Connection Failed Exception: Unable to retrieve problems from database, so load nothing|
-|Includes|[01.03.01](#01.03.01) and [01.04.01](#01.04.01)|
+|Includes||
+|Extends||
+|Qualities||
+|Constraints||
+|Notes|Possibly add support for pagination of problems|
 
 <a name="01.03.01"></a>
 
