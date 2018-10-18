@@ -108,8 +108,7 @@
 |ID|02.03|
 |Name|Add Photo to Record|
 |Actors|Patient|
-|Goal|As a patient, records can have a photo. As a patient, I want some method of helping me take consistent photos, so that when I show the doctor any progression such as the growth of a mole is evident. 
-As a sys admin, I want each photograph to be under 65536 bytes in size.|
+|Goal|As a patient, records can have a photo. As a patient, I want some method of helping me take consistent photos, so that when I show the doctor any progression such as the growth of a mole is evident. As a sys admin, I want each photograph to be under 65536 bytes in size.|
 |Trigger|Actor clicks "take photo" button on Records form|
 |Precondition|Record is being created|
 |Postcondition|Record has associated photos; Record form shows new taken photo|
