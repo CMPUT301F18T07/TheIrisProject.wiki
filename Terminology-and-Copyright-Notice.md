@@ -1,7 +1,7 @@
 ### Models
 
 **User**:
-A person that operates the app. Divided into Patients and Users.
+A person that operates the app. Divided into Patients and Care Providers.
 
 **Patient**:
 A User that uses the app to document medical issues.
