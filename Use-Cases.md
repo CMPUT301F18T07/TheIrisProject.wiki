@@ -15,6 +15,7 @@
 * [02.03](#02.03): Add Body Location to Record
 * [02.04](#02.04): Add Geo-Location to Record
 * [02.05](#02.05): View Record
+* [02.06](#02.06): Edit Record
 
 **User Profiles**
 * [03.01](#03.01): Create User Profile
