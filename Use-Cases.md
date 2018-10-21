@@ -7,15 +7,20 @@
 * [01.04](#01.04): Edit Problem
 * [01.05](#01.05): Delete Problem
 * [01.06](#01.06): Slideshow Mode
+* [01.07](#01.07): View All Record Locations
  
 **Records**
 * [02.01](#02.01): Add Record to Problem
 * [02.02](#02.02): Add Photo to Record
 * [02.03](#02.03): Add Body Location to Record
+* [02.04](#02.04): Add Geo-Location to Record
+* [02.05](#02.05): View Record
 
 **User Profiles**
 * [03.01](#03.01): Create User Profile
 * [03.02](#03.02): Edit User Profile
+* [03.03](#03.03): View User Profile Details
+* [03.04](#03.04): Login to Profile
 
 **Searching**
 * [04.01](#04.01): Search for Problems or Records
@@ -121,9 +126,23 @@
 |Postcondition|System shows a view that lets actor animate photos over time|
 |Basic Flow|<ol><li>System gets all photos associated with Problem</li><li>System displays earliest photo and previous/next/exit buttons</li><li>User presses "next" button</li><li>System hides current photo and displays chronologically-next photo</li><li>Goto 3 until all photos exhausted</li><li>User clicks exit button</li><li>System returns actor to Problem view</li></ol>|
 |Alternate Flow 1|If system displays earliest photo and user clicks "previous" buttton:<br /><ul><li>System does nothing</li></ul>|
-|Alternate Flow 2|If system displays earliest photo and user clicks "next" buttton *n* times:<br /><ul><li>System hides current photo and displays chronologically-previous photo</li></ul>|
+|Alternate Flow 2|If system displays earliest photo and user clicks "next" buttton *n* times, followed by the "previous" button once:<br /><ul><li>System hides current photo and displays chronologically-previous photo</li></ul>|
 |Related Artifacts|[02.01](#02.01)|
 |Related User Stories|02.10.01|
+
+<a name="01.07"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|01.07|
+|Name|View All Record Locations|
+|Actors|Patient, Care Provider|
+|Goal|Allow the User to see a map of all records for a patient that have locations|
+|Trigger|Patient clicks "View record locations" button in Problem List View Care provider clicks "View record locations" button in Patients List View|
+|Precondition|User is on View all problems or View all Patients page|
+|Postcondition|A map is shown containing locations of all records for the selected patient|
+|Basic Flow|<ol><li>User clicks "View all record locations" button<li>System displays map with all record locations for given patient</li></ol>|
+|Related User Stories|10.03.01|
 
 <a name="02.01"></a>
 
@@ -136,8 +155,7 @@
 |Trigger|When a patient clicks on "Add Record" button|
 |Precondition|Problem to be associated with record exists.|
 |Postcondition|Record is added to list of records associated with problem.|
-|Basic Flow| <ol><li>User clicks on "Add Record" button</li><li>Form to add record opens, with ability to set title, description, photos, body location, and geo-location</li><li>User enters title and description</li><li>User toggles geo-location on/off</li><li>User optionally adds body locations and photos by click "add" buttons</li><li>User clicks save button</li><li>App uses data (and a generated timestamp) to create Record and add it to Problem's Record list</li><li>User is returned to Problem page</li></ol>|
-|Exception Flow|If geo-location is toggled on and location permissions not granted, system asks for grant.|
+|Basic Flow| <ol><li>User clicks on "Add Record" button</li><li>Form to add record opens, with ability to set title, description, photos, body location, and geo-location</li><li>User enters title and description</li><li>User optionally adds geo-location, body locations, and photos by click "add" buttons</li><li>User clicks save button</li><li>App uses data (and a generated timestamp) to create Record and add it to Problem's Record list</li><li>User is returned to Problem page</li></ol>|
 |Includes|[02.02](#02.02), [02.03](#02.03)|
 |Related Artifacts|[01.03](#01.03)|
 |Qualities|System responds within 1 second|
@@ -172,7 +190,7 @@
 |Precondition|Record is being created|
 |Postcondition|Record has associated body locations; Record form shows image of body location to indicate it has been set|
 |Basic Flow|<ol><li>User chooses body location photo</li><li>System displays chosen photo and prompts User to choose specific location</li><li>User chooses location</li><li>System stores this as a body location for the record</li></ol>|
-|Exception Flow||
+|Exception Flow|1.1 User chooses invalid photo file<br/> 1.2 Reset photo selection and go back to 1|
 |Extends|[02.01](#02.01)|
 |Related User Stories|02.04.01, 11.01.01 to 11.04.01|
 
@@ -183,15 +201,46 @@
 |ID|02.04|
 |Name|Add Geo-Location to Record|
 |Actors|Patient|
-|Goal||
-|Trigger||
-|Precondition||
-|Postcondition||
-|Basic Flow||
-|Exception Flow||
+|Goal|Let the patient add a geo-location associated with a given record|
+|Trigger|User clicks the “add geo-location” button on Records form|
+|Precondition|Record is being created|
+|Postcondition|Record is associated with the given geo-location; The geo-location on a map is displayed to the user in the record form|
+|Basic Flow|<ol><li>System displays map of their nearby area and prompts User to choose the geo-location</li><li>User specifies geo-location</li><li>System stores this as a geo-location for the record</li></ol>|
+|Exception Flow|1.1 User has location services permission disabled<br/> 1.2 User is asked to allow app to use location services<br /> 1.3 Go back to 1 if User accepts, otherwise navigate back to record screen|
 |Extends|[02.01](#02.01)|
-|Related User Stories||
-|Open Issues|TODO - Link with other cases as well|
+|Related User Stories|10.01.01, 10.02.01|
+
+<a name="02.05"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|02.05|
+|Name|View Record|
+|Actors|Patient, Care Provider|
+|Goal|Allow User to view a given Record|
+|Trigger|User clicks a Record in Record List View|
+|Precondition|User wants to view Record, and has permission to view this User's details|
+|Postcondition|Record is viewed by User|
+|Basic Flow|<ol><li>User clicks on Record</li><li>System opens up Record View, displaying geo-location on map, photos, text details, etc</li></ol>|
+|Related Artifacts|[01.03](#01.03), [02.06](#02.06)|
+|Related User Stories|10.02.01|
+
+<a name="02.06"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|02.06|
+|Name|Edit Record|
+|Actors|Patient|
+|Goal|Allow User to edit Record|
+|Trigger|User clicks on "edit" button in Record View|
+|Precondition|User wants to change Record, and Record belongs to user|
+|Postcondition|System updates Record in Local Database|
+|Basic Flow|<ol><li>User clicks on "edit" button</li><li>System opens up Edit Record View, displaying form similar to Add Record View (except with existing details filled in)</li><li>User enters new details and hits "save" button</li><li>System takes details and applies them to Local Database, returning User to Record View</li></ol>|
+|Exception Flow|If User attempts to edit geo-location while location permissions not granted, system asks for grant.|
+|Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
+|Related Artifacts|[02.05](#02.05)|
+|Related User Stories|08.01.01|
 
 <a name="03.01"></a>
 
@@ -204,8 +253,9 @@
 |Trigger|User clicks on "Create Profile" option|
 |Precondition|User does not have a Profile|
 |Postcondition|System creates Profile for User|
-|Basic Flow|<ol><li>User clicks on "Create Profile" option when app starts</li><li>System gives create Profile form for User to fill out</li><li>User fills in username, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System creates Profile and redirects User into the app</li></ol>|
-|Exception Flow|4.1. Invalid Username<br/>&nbsp; 4.1.1 Notify User that username is invalid<br/>&nbsp; 4.1.2 Goto step 2<br/>4.2. Invalid Email<br/>&nbsp; 4.2.1 Notify User that email is invalid<br/>&nbsp; 4.2.2 Goto step 2<br/>4.3. Invalid Phone Number<br/>&nbsp; 4.3.1 Notify User that phone number is invalid<br/>&nbsp; 4.3.2 Goto step 2|
+|Basic Flow|<ol><li>User clicks on "Create Profile" option when app starts</li><li>System gives create Profile form for User to fill out</li><li>User fills in username, password, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System creates Profile and redirects User into the app</li></ol>|
+|Exception Flow|4.1. Invalid Username<br/>&nbsp; 4.1.1 Notify User that username is invalid<br/>&nbsp; 4.1.2 Goto step 2<br/>4.2. Invalid Email<br/>&nbsp; 4.2.1 Notify User that email is invalid<br/>&nbsp; 4.2.2 Goto step 2<br/>4.3. Invalid Phone Number<br/>&nbsp; 4.3.1 Notify User that phone number is invalid<br/>&nbsp; 4.3.2 Goto step 2<br/>4.4 Invalid Password<br/>&nbsp;4.4.1 Notify User that password is invalid<br/>&nbsp;4.4.2 Goto step 2|
+|Constraints|Username must not already be in use, &ge;8 and &le;20 characters and contain no special characters and cannot be empty</br>Password must be &ge;5 and &le;20 characters, must not contain spaces|
 |Related User Stories|03.01.01 to 03.01.03|
 
 <a name="03.02"></a>
@@ -223,6 +273,35 @@
 |Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
 |Related User Stories|03.02.01|
 
+<a name="03.03"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|03.03|
+|Name|View a Profile|
+|Actors|Patient, Care Provider|
+|Goal|To see another User's contact information|
+|Trigger|Accessing User clicks on "see contact info" button|
+|Precondition|Accessing User wants to view contact info, and has permission to view Profile|
+|Postcondition|A contact info page pertaining to the username clicked on is displayed to the User|
+|Basic Flow|<ol><li>User clicks on "see contact info" button</li><li>System displays page containing contact info the User that was clicked on</li></ol>|
+|Related User Stories|03.03.01|
+|Issues|Adjust UI demo image 4/5|
+
+<a name="03.04"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|03.04|
+|Name|Login to Profile|
+|Actors|Patient, Care Provider|
+|Goal|Let the User login to their profile|
+|Trigger|User clicks on "Login to Profile" option|
+|Precondition|User has created a Profile|
+|Postcondition|User successfully logs into the app with their profile|
+|Basic Flow|<ol><li>User clicks on "Login to Profile" option when app starts</li><li>System displays login screen for user</li><li>User fills in their email and password<li>System logs the User into the system</li></ol>|
+|Exception Flow|3.1. Email not found<br/>&nbsp; 3.1.1 Notify User that there is no profile associated with the given email<br/>&nbsp; 3.1.2 Goto step 3<br/>3.2. Invalid password<br/>&nbsp; 3.2.1 Notify User that the given password does not match with the given email<br/>&nbsp; 3.2.2 Goto step 3<br/>|
+|Related User Stories|03.01.01|
 
 <a name="04.01"></a>
 
@@ -317,16 +396,3 @@
 |Extends||
 |Related User Stories|07.01.03|
 |Notes|Might need restriction on comment length (not specfied in project description)|
-
-TODO
-US 03.03.01
-As a patient or care provider, I want to, whenever a username is shown, be able to retrieve and see its corresponding contact information.
-
-US 10.01.01
-As a patient, I want to specify a geo location on a map of a record.
-
-US 10.02.01
-As a patient or provider, I want to view any geo location for a record, on a map.
-
-US 10.03.01
-As a patient or care provider, I want to see a map of all records for a patient (that have locations).
