@@ -67,6 +67,14 @@ A property of Records; indicate where exactly (i.e. what coordinates) the subjec
 
 **Add Record Comment View**:
 
+### Miscellaneous
+
+**Local Database**:
+File(s) on the User's device that hold data for all Models. All updates to Models as a result of User actions are applied to (and only to) the Local Database.
+
+**Cloud Database**:
+Online storage that holds Model data. Changes to the Local Database are periodically pushed to the Cloud Database (if the User's device is connected to the Internet); this process is independent from the User's actions.
+
 ***
 
 ### Copyright
