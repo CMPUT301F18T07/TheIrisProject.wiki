@@ -1,4 +1,4 @@
-Welcome to TheIrisProject wiki!
+Welcome to TheIrisProject's wiki!
 
 Project 2 Deliverables
 * Use Cases
