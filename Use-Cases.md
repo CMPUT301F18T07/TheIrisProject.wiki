@@ -31,7 +31,7 @@
 **Care Provider**
 * [05.01](#05.01): List All Patients
 * [05.02](#05.02): Add Patient
-* [05.03](#05.03): Add Record Comment
+* [05.03](#05.03): Add Comment
 ***
 
 <a name="01.01"></a>
@@ -59,7 +59,7 @@
 |Name|View All Problems|
 |Actors|Patient, Care Provider|
 |Goal|Let the patient view all of their problems or care provider view all of their specified patient's problems|
-|Trigger|If User is Patient:<ul><li>When User logs in</li></ul>If User is Care Provider:<ul><li>When User clicks on Patient in Patient List View</li></ul>|
+|Trigger|If User is Patient:<ul><li>When User logs in</li></ul>If User is Care Provider:<ul><li>When User clicks on Patient in Patients List View</li></ul>|
 |Precondition|Patient whose Problems are being used exists|
 |Postcondition|User is given Problem List View|
 |Basic Flow|<ol><li>System starts new Problem List View</li><li>System attaches problems to Problem List View and presents it|
@@ -73,7 +73,7 @@
 |ID|01.03|
 |Name|View Problem|
 |Actors|Patient, Care Provider|
-|Goal|Let the Patient view all of the Records for one of their given Problems, or let the Care Provider view all Records for a problem of their specified Patient. Also show the Problem's title, description, photo, etc.|
+|Goal|Let the Patient view all of the Records for one of their given Problems, or let the Care Provider view all Records for a problem of their specified Patient. Also show the Problem's title, description, Body Photos, etc, as well as any Care Provider comments|
 |Trigger|When the User clicks on a Problem in Problems List View|
 |Precondition|User wants to view Records|
 |Postcondition|Problem View for selected Problem is displayed|
@@ -139,12 +139,11 @@
 |Name|View All Record Locations|
 |Actors|Patient, Care Provider|
 |Goal|Allow the User to see a map of all records for a patient that have locations|
-|Trigger|Patient clicks "View record locations" button in Problem List <br\ >View Care provider clicks "View record locations" button in Patients List View|
-|Precondition|User is on View all problems or View all Patients page|
-|Postcondition|A map is shown containing locations of all records for the selected Patient|
-|Basic Flow|<ol><li>User clicks "View all record locations" button<li>System displays map with all Record locations for given patient</li></ol>|
+|Trigger|User clicks "View record locations" button in Problems List View|
+|Precondition|User is viewing all Problems|
+|Postcondition|A map is shown containing locations of all Records for the given Patient|
+|Basic Flow|<ol><li>User clicks "View all record locations" button<li>System displays map with all Record Locations for given Patient</li></ol>|
 |Related User Stories|10.03.01|
-|Issues|FIXME|
 
 <a name="02.01"></a>
 
@@ -223,10 +222,9 @@
 |Trigger|User clicks a Record in Record List View|
 |Precondition|User wants to view Record, and has permission to view this User's details|
 |Postcondition|Record is viewed by User|
-|Basic Flow|<ol><li>User clicks on Record</li><li>System opens up Record View, displaying geo-location on map, photos, text details, etc</li></ol>|
+|Basic Flow|<ol><li>User clicks on Record</li><li>System opens up Record View, displaying geo-location on map, Record Photos, text details, etc</li></ol>|
 |Related Artifacts|[01.03](#01.03), [02.06](#02.06)|
 |Related User Stories|10.02.01|
-|Issues|FIXME|
 
 <a name="02.06"></a>
 
@@ -373,10 +371,10 @@
 |Name|Add Patient|
 |Actors|Care Provider|
 |Goal|Add new Patient to the list of Patients that are assigned to the Care Provider|
-|Trigger|User clicks "Add Patient" button on the Patient List View|
+|Trigger|User clicks "Add Patient" button on the Patients List View|
 |Precondition|Patient has a Profile|
 |Postcondition|List of Patients that are assigned to the Care Provider has been updated with new Patient|
-|Basic Flow|<ol><li>User clicks "Add Patient" button<li>System takes user to Add Patient View<li>User fills in appropriate information about Patient being added and submits form<li>System updates list of Patients that are assigned to the Care Provider, and returns User to Patient List View</li></li></ol>|
+|Basic Flow|<ol><li>User clicks "Add Patient" button<li>System takes user to Add Patient View<li>User fills in appropriate information about Patient being added and submits form<li>System updates list of Patients that are assigned to the Care Provider, and returns User to Patients List View</li></li></ol>|
 |Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
 |Related User Stories|07.01.01|
 
@@ -388,10 +386,10 @@
 |Name|Add Comment|
 |Actors|Care Provider|
 |Goal|Add a Comment in a Patient's Problem|
-|Trigger|User clicks "Add Comment" button in Problems List View|
-|Precondition|User has selected a Patient and is currently viewing the Patient's list of Problems|
-|Postcondition||
-|Basic Flow|<ol><li>User clicks "Add Comment Record" button in Problems List View<li>System takes user to "Add Comment " View<li>User fills in Comment field and submits form<li>System updates List of Patients that are assigned to the Care Provider</li></li></ol>|
+|Trigger|User clicks "Add Comment" button in Problem View|
+|Precondition|User has selected a Patient and is currently viewing the Patient's Problem|
+|Postcondition|Comment is associated with Problem|
+|Basic Flow|<ol><li>User clicks "Add Comment Record" button in Problem View View<li>System takes user to "Add Comment" View<li>User fills in Comment field and submits form<li>System updates Problem</li></li></ol>|
 |Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
 |Related User Stories|07.01.03|
-|Notes|FIXME, Might need restriction on comment length (not specified in project description)|
+|Issues|Might need restriction on comment length (not specified in project description)|
