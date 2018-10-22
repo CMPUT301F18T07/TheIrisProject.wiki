@@ -287,7 +287,6 @@
 |Postcondition|A contact info page pertaining to the username clicked on is displayed to the User|
 |Basic Flow|<ol><li>User clicks on "see contact info" button</li><li>System displays Profile View containing contact info the User that was clicked on</li></ol>|
 |Related User Stories|03.03.01|
-|Issues|FIXME: Adjust UI demo image 4/5|
 
 <a name="03.04"></a>
 
