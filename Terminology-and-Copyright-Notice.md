@@ -33,39 +33,49 @@ A property of Records; indicate where exactly (i.e. what coordinates) the subjec
 
 ### Views
 
-**Problems List View**:
+**Problems List View**
 
-**Problem View**:
+**Problem View**
 
-**Record View**:
+**Record View**
 
-**Slideshow View**:
+**Slideshow View**
 
-**Create Problem View**:
+**Record Locations View**
 
-**Edit Problem View**:
+**Create Problem View**
 
-**Delete Problem View**:
+**Edit Problem View**
 
-**Add Record View**:
+**Delete Problem View**
 
-**Add Record Photo View**:
+**Add Record View**
 
-**Add Record Geo-Location View**:
+**Add Record Photo View**
 
-**Add Record Body Location View**:
+**Add Record Geo-Location View**
 
-**Create Profile View**:
+**Add Record Body Location View**
 
-**Edit Profile View**:
+**Record View**
 
-**Search View**:
+**Edit Record View**
 
-**Patients List View**:
+**Create Profile View**
 
-**Add Patient View**:
+**Edit Profile View**
 
-**Add Record Comment View**:
+**Profile View**
+
+**Login View**
+
+**Search View**
+
+**Patients List View**
+
+**Add Patient View**
+
+**Add Record Comment View**
 
 ### Miscellaneous
 
@@ -79,4 +89,10 @@ Online storage that holds Model data. Changes to the Local Database are periodic
 
 ### Copyright
 
-TODO
+Copyright 2018 CMPUT301F18T07
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
