@@ -1,7 +1,5 @@
-Welcome to TheIrisProject's wiki!
-
-Project 2 Deliverables
+Project Part 2 Deliverables:
 * Use Cases
-* Mockups
+* Interface Mockups
 * Timeline
 * Terms and Copyright Notice
