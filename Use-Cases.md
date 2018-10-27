@@ -41,11 +41,11 @@
 |ID|01.01|
 |Name|Create a Problem|
 |Actors|Patient|
-|Goal|Let the Patient create a Problem to record info and progress about one of their medical issues. Problems have a title, date started, and a brief description. (Optional information: Body Photo(s) and geo-location)|
+|Goal|Let the Patient create a Problem to record info and progress about one of their medical issues. Problems have a title, date started, and a brief description. (Optional information: Body Photo(s))|
 |Trigger|Patient clicks “Record Problem” (button).|
 |Precondition|Patient is registered with a care provider and has a problem|
 |Postcondition|A problem is created with status of "Issue"|
-|Basic Flow|<ol><li>System provides form via Create Problem View for Patient to enter title, start date, description, Body Photo(s), geo-location</li><li>Once form is valid, Patient clicks submit button. Patient is redirected to the new Problem View</li></ol>|
+|Basic Flow|<ol><li>System provides form via Create Problem View for Patient to enter title, start date, description, Body Photo(s)</li><li>Once form is valid, Patient clicks submit button. Patient is redirected to the new Problem View</li></ol>|
 |Exception Flow|Invalid Form Exception: Patient is asked to fill out required fields|
 |Qualities|System responds within 1 second|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
