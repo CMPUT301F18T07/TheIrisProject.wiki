@@ -406,6 +406,44 @@
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|06.01|
-|Password Encryption|Encrypting passwords by hashing|
-|Pagination|Allows User to navigate to additional Problems/Records when in Problem/Record List View.|
-|Logo|When app starts up, splash screen with Logo will appear for 1 second before displaying app to user.|
+|Name|Password Encryption|
+|Actors|User|
+|Goal|Encrypting a User's password when creating a new Profile|
+|Trigger|User submits form when creating new a Profile|
+|Precondition|User has filled in password and other required fields in Create New Profile View|
+|Postcondition|Password is encrypted|
+|Basic Flow|<ol><li>User selects the "Create Profile" option when app starts</li><li>System loads Create Profile View, which has form for User to fill out</li><li>User fills in username, password, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System encrypts password and then stores it into online database</li></ol>|
+|Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
+|Qualities|System responds within 1 second. If User is offline, the new Profile will be synchronized with the online database when network connection has been re-established.|
+|Related User Stories|03.01|
+
+<a name="06.02"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|06.02|
+|Name|Pagination|
+|Actors|User|
+|Goal|Allow user to see more Problem/Records|
+|Trigger|User selects the View More Problem/Records button (depending on whether the User is in the Problem List View or the Problem View)|
+|Precondition|There are more Problem/Records to be shown|
+|Postcondition|More Problem/Records are shown|
+|Basic Flow|<ol><li>User selects the "View More Problem/Records" option when in the List Problem View or Problem View</li><li>System loads more Problem/Records to be shown to user</li></ol>|
+|Exception Flow|1.1 There are no more additional Problem/Records to be shown.|
+|Qualities|System responds within 1 second.|
+|Related User Stories|01.02, 01.03|
+
+<a name="06.03"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|06.03|
+|Name|Logo Splash Page|
+|Actors|User|
+|Goal|Display a splash art of app logo|
+|Trigger|User starts app|
+|Precondition|App is not running before User starts app|
+|Postcondition|Splash art is displayed to the User|
+|Basic Flow|<ol><li>User selects the app icon in the home screen of the device.</li><li>System displays splash art for 1 second</li><li>System brings User to Login View</li></ol>|
+|Qualities|System displays the splash are for 1 second.|
+|Related User Stories|03.04|
