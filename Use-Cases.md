@@ -34,7 +34,9 @@
 * [05.03](#05.03): Add Comment
 
 **Wow Factors**
-* [06.01](#06.01): Wow Factors
+* [06.01](#06.01): Password Encryption
+* [06.02](#06.02): Pagination
+* [06.03](#06.03): Logo Splash Page
 ***
 
 <a name="01.01"></a>
