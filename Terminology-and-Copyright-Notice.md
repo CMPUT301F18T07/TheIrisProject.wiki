@@ -34,48 +34,67 @@ A property of Records; indicate where exactly (i.e. what coordinates) the subjec
 ### Views
 
 **Problems List View**
+Screen view that lists all the problems that a Patient has.
 
 **Problem View**
+Screen view that list all the Records associated with the Problem.
 
 **Record View**
+Screen view that displays the information related to the Record (i.e, title, description, Record Photos, Body Location, Geo-location).
 
 **Slideshow View**
+Screen view that presents all Record Photos associated to the Problem.
 
 **Record Locations View**
+Screen view that presents a map showing all the locations in which a Record is associated with.
 
 **Create Problem View**
+Screen view that display fields for the User to enter into to create a Problem.
 
 **Edit Problem View**
+Screen view that displays fields for the User to edit and resubmit information about a Problem. These fields are filled with the current information about the Problem.
 
 **Delete Problem View**
+Pop-up that confirms with the User their request to delete the Problem.
 
 **Add Record View**
+Screen view that displays fields for the User to enter information about a Record.
 
 **Add Record Photo View**
+Camera view that allows the User to take a Record Photo.
 
 **Add Record Geo-Location View**
+Map view that allows the User to choose the location to associate a Record too.
 
 **Add Record Body Location View**
-
-**Record View**
+Screen view that allows the User to chose a Body Location on a Body Photo.
 
 **Edit Record View**
+Screen view that displays fields for the User to edit and resubmit information about a Record. These fields are filled with the current information about the Record.
 
 **Create Profile View**
+Screen view that displays fields for the User to enter information about the Profile they want to create.
 
 **Edit Profile View**
+Screen view that displays fields for the User to edit and resubmit information about a Profile. These fields are filled with the current information about the Profile.
 
 **Profile View**
+Screen view that displays information about the Profile the User has chosen.
 
 **Login View**
+Screen view that displays fields for the User to enter email and password to log into the Profile.
 
 **Search View**
+Screen view that allows the User to enter in keywords to search for Problems/Records.
 
 **Patients List View**
+Screen view that lists all Patients that are associated with the Care Provider (current User).
 
 **Add Patient View**
+Screen view that displays fields for the User (Care Provider) to fill with information about a Patient they want to track.
 
 **Add Record Comment View**
+Screen view that allows the user (Care Provider) to fill in fields with information about the Record Comment they want to create.
 
 ### Miscellaneous
 
