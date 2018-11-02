@@ -47,7 +47,7 @@
 |Postcondition|A problem is created with status of "Issue"|
 |Basic Flow|<ol><li>System provides form via Create Problem View for Patient to enter title, start date, description, Body Photo(s)</li><li>Once form is valid, Patient clicks submit button. Patient is redirected to the new Problem View</li></ol>|
 |Exception Flow|Invalid Form Exception: Patient is asked to fill out required fields|
-|Qualities|System responds within 1 second|
+|Qualities|System responds within 1 second. If User is offline, the new Problem will be synchronized with the online database when network connection has been re-established.|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
 |Related User Stories|01.01.01 to 01.01.03|
 
@@ -94,7 +94,7 @@
 |Postcondition|Patient updates Local Database with new Problem information|
 |Basic Flow|<ol><li>Patient clicks on "Edit Problem" button</li><li>System displays Edit Problem View</li><li>Patient makes desired changes and clicks "Save Edit" button and updates Local Database and Problems List View|
 |Related Artifacts|[01.03](#01.03)|
-|Qualities|System responds within 1 second|
+|Qualities|System responds within 1 second. If User is offline, the edited Problem will be synchronized with the online database when network connection has been re-established.|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
 |Related User Stories|01.03.01|
 
@@ -111,7 +111,7 @@
 | Postcondition | Problem is deleted from list and updates Local Database |
 | Basic Flow | <ol><li>User clicks on "Delete Problem" button</li><li>System sends information to Local Database and updates list by calling Local Database, and updates Problems List View</li></ol> |
 | Related Artifacts | [01.02](#01.02) |
-| Qualities | System responds within 1 second |
+| Qualities | System responds within 1 second. If User is offline, the deleted Problem will be synchronized with the online database when network connection has been re-established.|
 |Related User Stories|01.04.01|
 
 <a name="01.06"></a>
@@ -159,7 +159,7 @@
 |Basic Flow| <ol><li>User clicks on "Add Record" button</li><li>Form to add record opens, with ability to set title, description, Record Photos, Body Location, and geo-location</li><li>User enters title and description</li><li>User optionally adds geo-location, Body Locations, and Record Photos by click "add" buttons</li><li>User clicks save button</li><li>System uses data (and a generated timestamp) to create Record and add it to Problem's Record list</li><li>User is returned to Problem View</li></ol>|
 |Includes|[02.02](#02.02), [02.03](#02.03)|
 |Related Artifacts|[01.03](#01.03)|
-|Qualities|System responds within 1 second|
+|Qualities|System responds within 1 second. If User is offline, the new Record will be synchronized with the online database when network connection has been re-established.|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
 |Related User Stories|01.05.01, 02.02.01 to 02.06.01, 02.08.01, 09.01.01, 10.01.01|
 
@@ -238,6 +238,7 @@
 |Precondition|User wants to change Record, and Record belongs to user|
 |Postcondition|System updates Record in Local Database|
 |Basic Flow|<ol><li>User clicks on "edit" button</li><li>System opens up Edit Record View, displaying form similar to Add Record View (except with existing details filled in)</li><li>User enters new details and hits "save" button</li><li>System takes details and applies them to Local Database, returning User to Record View</li></ol>|
+|Qualities|System responds within 1 second. If User is offline, the edited Record will be synchronized with the online database when network connection has been re-established.|
 |Exception Flow|If User attempts to edit geo-location while location permissions not granted, system asks for grant.|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
 |Related Artifacts|[02.05](#02.05)|
@@ -301,6 +302,7 @@
 |Postcondition|User successfully logs into the app with their Profile|
 |Basic Flow|<ol><li>User clicks on "Login to Profile" option when app starts</li><li>System displays Login View</li><li>User fills in their email and password<li>System logs the User into the system</li></ol>|
 |Exception Flow|3.1. Email not found<br/>&nbsp; 3.1.1 Notify User that there is no profile associated with the given email<br/>&nbsp; 3.1.2 Goto step 3<br/>3.2. Invalid password<br/>&nbsp; 3.2.1 Notify User that the given password does not match with the given email<br/>&nbsp; 3.2.2 Goto step 3<br/>|
+|Qualities|System responds within 1 second. If User is offline, System will indicate that the no network connection is established and that the System cannot retrieve information from online database.|
 |Related User Stories|03.01.01|
 
 <a name="04.01"></a>
@@ -315,6 +317,7 @@
 |Precondition|User is already logged in|
 |Postcondition|Problems/Records that correspond to the keywords will be displayed|
 |Basic Flow|<ol><li>User clicks on search button on Problems List View<li>System takes User to Search View</li><li>User enters in keywords pertaining to the search<li>System displays all of the Problems/Records that pertain to the search that the User has authorization to access</ol>|
+|Qualities|System responds within 1 second. If User is offline, the System will indicate that there is no network connection established and that the System cannot retrieve queried information from online database.|
 |Related User Stories|04.01.01|
 
 <a name="04.02"></a>
@@ -375,6 +378,7 @@
 |Postcondition|List of Patients that are assigned to the Care Provider has been updated with new Patient|
 |Basic Flow|<ol><li>User clicks "Add Patient" button<li>System takes user to Add Patient View<li>User fills in appropriate information about Patient being added and submits form<li>System updates list of Patients that are assigned to the Care Provider, and returns User to Patients List View</li></li></ol>|
 |Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
+|Qualities|System responds within 1 second. If User is offline, the new Patient will be synchronized with the online database when network connection has been re-established.|
 |Related User Stories|07.01.01|
 
 <a name="05.03"></a>
