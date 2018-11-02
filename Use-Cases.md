@@ -394,5 +394,6 @@
 |Postcondition|Comment is associated with Problem|
 |Basic Flow|<ol><li>User clicks "Add Comment Record" button in Problem View View<li>System takes user to "Add Comment" View<li>User fills in Comment field and submits form<li>System updates Problem</li></li></ol>|
 |Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
+|Qualities|System responds within 1 second. If User is offline, the new Comment will be synchronized with the online database when network connection has been re-established.|
 |Related User Stories|07.01.03|
 |Issues|Might need restriction on comment length (not specified in project description)|
