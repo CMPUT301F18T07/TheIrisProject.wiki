@@ -403,6 +403,18 @@
 
 <a name="06.01"></a>
 
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|01.02|
+|Name|View All Problems|
+|Actors|Patient, Care Provider|
+|Goal|Let the patient view all of their problems or care provider view all of their specified patient's problems|
+|Trigger|If User is Patient:<ul><li>When User logs in</li></ul>If User is Care Provider:<ul><li>When User selects on Patient in Patients List View</li></ul>|
+|Precondition|Patient whose Problems are being used exists|
+|Postcondition|User is given Problem List View|
+|Basic Flow|<ol><li>System starts new Problem List View</li><li>System attaches problems to Problem List View and presents it|
+|Notes|Possibly add support for pagination of Problems|
+|Related User Stories|01.02.01, 07.01.02|
 |Wow Factors|
 |Pagination|Allows User to navigate to additional Problems/Records when in Problem/Record List View.|
 |Logo|When app starts up, splash screen with Logo will appear for 1 second before displaying app to user.|
