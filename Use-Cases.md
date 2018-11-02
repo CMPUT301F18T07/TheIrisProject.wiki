@@ -406,6 +406,6 @@
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|06.01|
-|Name|Wow Factors|
+|Password Encryption|Encrypting passwords by hashing|
 |Pagination|Allows User to navigate to additional Problems/Records when in Problem/Record List View.|
 |Logo|When app starts up, splash screen with Logo will appear for 1 second before displaying app to user.|
