@@ -32,6 +32,9 @@
 * [05.01](#05.01): List All Patients
 * [05.02](#05.02): Add Patient
 * [05.03](#05.03): Add Comment
+
+**Wow Factors**
+* [06.01](#06.01): Wow Factors
 ***
 
 <a name="01.01"></a>
@@ -397,3 +400,9 @@
 |Qualities|System responds within 1 second. If User is offline, the new Comment will be synchronized with the online database when network connection has been re-established.|
 |Related User Stories|07.01.03|
 |Issues|Might need restriction on comment length (not specified in project description)|
+
+<a name="06.01"></a>
+
+|Wow Factors|
+|Pagination|Allows User to navigate to additional Problems/Records when in Problem/Record List View.|
+|Logo|When app starts up, splash screen with Logo will appear for 1 second before displaying app to user.|
