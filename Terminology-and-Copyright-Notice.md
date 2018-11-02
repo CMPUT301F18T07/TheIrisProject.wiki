@@ -31,6 +31,9 @@ A picture that illustrates a Record; the meat of a Record. The subject of a Reco
 **Body Location**:
 A property of Records; indicate where exactly (i.e. what coordinates) the subject of a Record Photo is on a Body Photo. Body Locations belong to one Record.
 
+**Slideshow Mode**
+A viewing of all Record Photos within a Problem. Allows the user to view all Record Photos within a Problem.
+
 ### Views
 
 **Problems List View**
@@ -95,6 +98,9 @@ Screen view that displays fields for the User (Care Provider) to fill with infor
 
 **Add Record Comment View**
 Screen view that allows the user (Care Provider) to fill in fields with information about the Record Comment they want to create.
+
+**Notification Views**
+Pop-up view that indicates that the user has incorrectly filled out a field or has performed an action that cannot be performed.
 
 ### Miscellaneous
 
