@@ -5,3 +5,4 @@ Project Part 2 Deliverables:
 * [Terms and Copyright Notice](./Terminology-and-Copyright-Notice)
 
 Project Part 4 Deliverables:
+* [Addressing Feedback](./Addressing-Feedback)
