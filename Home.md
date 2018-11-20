@@ -7,3 +7,4 @@ Project Part 2 Deliverables:
 Project Part 4 Deliverables:
 * [Addressing Feedback](./Addressing-Feedback)
 * [Release Planning](./Release-Planning)
+* [Reuse Statement](./Reuse-Statement)
