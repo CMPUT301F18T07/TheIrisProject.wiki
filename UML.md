@@ -13,5 +13,5 @@
 
 ### Project 4 UML
 ---
-<a name="p4uml"></a>
 ![](https://github.com/CMPUT301F18T07/TheIrisProject/blob/master/doc/uml/png/proj4.png?raw=true)
+<a name="p4uml"></a>
