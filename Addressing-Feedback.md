@@ -16,6 +16,9 @@
 
 
 1: Documentation for problem, record classes and controllers have been added.
+
 2: Slideshow activity has yet to be implemented. Will address this on project part 5.
+
 3,4,5,6: UML has been updated, addressing these issues.
+
 7: 
