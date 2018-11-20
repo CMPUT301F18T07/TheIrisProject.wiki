@@ -21,4 +21,4 @@
 
 3,4,5,6: UML has been updated, addressing these issues.
 
-7: 
+7: Currently working on making connection controller for all elasticsearch use.
