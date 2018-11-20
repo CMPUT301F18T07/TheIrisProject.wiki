@@ -13,3 +13,9 @@
 6. If you can include all the models, views and controllers within a large image and show the connectivity among them, then that would be good. Now you only have separated image of models, views, and controllers.
 
 7. You can use another class for maintaining connection and other common activities with Elasticsearch server. It can be a controller class.
+
+
+1: Documentation for problem, record classes and controllers have been added.
+2: Slideshow activity has yet to be implemented. Will address this on project part 5.
+3,4,5,6: UML has been updated, addressing these issues.
+7: 
