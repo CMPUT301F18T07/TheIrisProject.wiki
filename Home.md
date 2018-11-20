@@ -8,3 +8,4 @@ Project Part 4 Deliverables:
 * [Addressing Feedback](./Addressing-Feedback)
 * [Release Planning](./Release-Planning)
 * [Reuse Statement](./Reuse-Statement)
+* [Project 4 UML + Feedback](./UML#p4uml)
