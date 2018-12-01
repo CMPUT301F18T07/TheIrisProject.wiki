@@ -34,9 +34,8 @@
 * [05.03](#05.03): Add Comment
 
 **Wow Factors**
-* [06.01](#06.01): Password Encryption
-* [06.02](#06.02): Pagination
-* [06.03](#06.03): Logo Splash Page
+* [06.01](#06.01): Import Patients From Contacts List
+* [06.02](#06.02): Logo Splash Page
 ***
 
 <a name="01.01"></a>
@@ -408,38 +407,22 @@
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|06.01|
-|Name|Password Encryption|
+|Name|Import Patients From Contacts List|
 |Actors|User|
-|Goal|Encrypting a User's password when creating a new Profile|
-|Trigger|User submits form when creating new a Profile|
-|Precondition|User has filled in password and other required fields in Create New Profile View|
-|Postcondition|Password is encrypted|
-|Basic Flow|<ol><li>User selects the "Create Profile" option when app starts</li><li>System loads Create Profile View, which has form for User to fill out</li><li>User fills in username, password, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System encrypts password and then stores it into online database</li></ol>|
-|Exception Flow|3.1 Incorrect Form Exception: User is asked to enter all fields required and all fields to have correct input|
-|Qualities|System responds within 1 second. If User is offline, the new Profile will be synchronized with the online database when network connection has been re-established.|
-|Related User Stories|03.01|
+|Goal|Mass import patients from phone contacts list|
+|Trigger|User clicks contact books button on add patient list
+|Precondition|User is a Care Provider|
+|Postcondition|User adds patients from their contacts list|
+|Basic Flow|<ol><li>User clicks contact books on add patients page</li><li>User grants permission for app to access contacts</li><li>User checks contacts to add to their patients list</li><li>User clicks check mark to add patients</li><li>System updates database accordingly with patients and user</li></ol>|
+|Exception Flow||
+|Qualities|User should have no problem understanding the flow of the process to add from contact list|
+|Related User Stories|07.01.03|
 
 <a name="06.02"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|06.02|
-|Name|Pagination|
-|Actors|User|
-|Goal|Allow user to see more Problem/Records|
-|Trigger|User selects the View More Problem/Records button (depending on whether the User is in the Problem List View or the Problem View)|
-|Precondition|There are more Problem/Records to be shown|
-|Postcondition|More Problem/Records are shown|
-|Basic Flow|<ol><li>User selects the "View More Problem/Records" option when in the List Problem View or Problem View</li><li>System loads more Problem/Records to be shown to user</li></ol>|
-|Exception Flow|1.1 There are no more additional Problem/Records to be shown.|
-|Qualities|System responds within 1 second.|
-|Related User Stories|01.02, 01.03|
-
-<a name="06.03"></a>
-
-|TYPE|DESCRIPTION|
-|--- |--- |
-|ID|06.03|
 |Name|Logo Splash Page|
 |Actors|User|
 |Goal|Display a splash art of app logo|
