@@ -13,15 +13,17 @@
 * [02.01](#02.01): Add Record to Problem
 * [02.02](#02.02): Add Photo to Record
 * [02.03](#02.03): Add Body Location to Record
-* [02.04](#02.04): Add Geo-Location to Record
-* [02.05](#02.05): View Record
-* [02.06](#02.06): Edit Record
+* [02.04](#02.04): Remove Body Location Photo
+* [02.05](#02.05): Add Geo-Location to Record
+* [02.06](#02.06): View Record
+* [02.07](#02.07): Edit Record
 
 **User Profiles**
 * [03.01](#03.01): Create User Profile
 * [03.02](#03.02): Edit User Profile
 * [03.03](#03.03): View User Profile Details
 * [03.04](#03.04): Login to Profile
+* [03.05](#03.05): Generate Transfer User Code
 
 **Searching**
 * [04.01](#04.01): Search for Problems or Records
@@ -196,14 +198,30 @@
 |Postcondition|Record has associated Body Locations; Record form shows image of Body Location on associated Body Photo to indicate it has been set|
 |Basic Flow|<ol><li>User chooses Body Photo</li><li>System displays chosen photo and prompts User to choose specific location</li><li>User chooses location</li><li>System stores this as a Body Location for the Record</li></ol>|
 |Exception Flow|1.1 User chooses invalid photo file<br/> 1.2 Reset photo selection and go back to 1|
+|Qualities|Body-location photos are stored locally and remotely.|
 |Extends|[02.01](#02.01)|
-|Related User Stories|02.04.01, 11.01.01 to 11.04.01|
+|Related User Stories|02.04.01, 11.07.01|
 
 <a name="02.04"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|02.04|
+|Name|Remove Body Location Photo|
+|Actors|Patient|
+|Goal|Let the patient remove a Body Location photo for a given Record.|
+|Trigger|User selects the "x" button on the Body Location photo in the Edit Record View|
+|Precondition|Body Location photo has been uploaded|
+|Postcondition|Body Location photo removed from the associated record|
+|Basic Flow|<ol><li>User has body location photo uploaded</li><li>System displays the uploaded body location photo in the edit record viewn</li><li>User selects the "x" button on the body location photo</li><li>System removes the body location photo</li></ol>|
+|Extends|[02.01](#02.01)|
+|Related User Stories|02.04.01, 11.01.01 to 11.06.01, 11.08.01, 11.09.01|
+
+<a name="02.05"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|02.05|
 |Name|Add Geo-Location to Record|
 |Actors|Patient|
 |Goal|Let the patient add a geo-location associated with a given Record|
@@ -215,11 +233,11 @@
 |Extends|[02.01](#02.01)|
 |Related User Stories|10.01.01, 10.02.01|
 
-<a name="02.05"></a>
+<a name="02.06"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
-|ID|02.05|
+|ID|02.06|
 |Name|View Record|
 |Actors|Patient, Care Provider|
 |Goal|Allow User to view a given Record|
@@ -227,14 +245,14 @@
 |Precondition|User wants to view Record, and has permission to view this User's details|
 |Postcondition|Record is viewed by User|
 |Basic Flow|<ol><li>User selects Record</li><li>System opens up Record View, displaying geo-location on map, Record Photos, text details, etc</li></ol>|
-|Related Artifacts|[01.03](#01.03), [02.06](#02.06)|
+|Related Artifacts|[01.03](#01.03), [02.07](#02.07)|
 |Related User Stories|10.02.01|
 
-<a name="02.06"></a>
+<a name="02.07"></a>
 
 |TYPE|DESCRIPTION|
 |--- |--- |
-|ID|02.06|
+|ID|02.07|
 |Name|Edit Record|
 |Actors|Patient|
 |Goal|Allow User to edit Record|
@@ -245,7 +263,7 @@
 |Qualities|System responds within 1 second. If User is offline, the edited Record will be synchronized with the online database when network connection has been re-established.|
 |Exception Flow|If User attempts to edit geo-location while location permissions not granted, system asks for grant.|
 |Constraints|Title must be max 30 characters, description max 300 characters. Limits enforced while entering data into form.|
-|Related Artifacts|[02.05](#02.05)|
+|Related Artifacts|[02.06](#02.06)|
 |Related User Stories|08.01.01|
 
 <a name="03.01"></a>
@@ -258,11 +276,11 @@
 |Goal|Let the User make a Profile to gain access to app's core functions|
 |Trigger|User selects the "Create Profile" option|
 |Precondition|User does not have a Profile|
-|Postcondition|System creates Profile for User|
-|Basic Flow|<ol><li>User selects the "Create Profile" option when app starts</li><li>System loads Create Profile View, which has form for User to fill out</li><li>User fills in username, password, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System creates Profile and redirects User into the Problems List View (if User is Patient) or Patients List View (if User is Care Provider)</li></ol>|
-|Exception Flow|4.1. Invalid Username<br/>&nbsp; 4.1.1 Notify User that username is invalid<br/>&nbsp; 4.1.2 Goto step 2<br/>4.2. Invalid Email<br/>&nbsp; 4.2.1 Notify User that email is invalid<br/>&nbsp; 4.2.2 Goto step 2<br/>4.3. Invalid Phone Number<br/>&nbsp; 4.3.1 Notify User that phone number is invalid<br/>&nbsp; 4.3.2 Goto step 2<br/>4.4 Invalid Password<br/>&nbsp;4.4.1 Notify User that password is invalid<br/>&nbsp;4.4.2 Goto step 2|
+|Postcondition|System creates Profile for User and user is logged in|
+|Basic Flow|<ol><li>User selects the "Create Profile" option when app starts</li><li>System loads Create Profile View, which has form for User to fill out</li><li>User fills in username, phone number, email address, and type (Patient or Care Provider)</li><li>User submits form</li><li>System creates Profile and redirects User into the Problems List View (if User is Patient) or Patients List View (if User is Care Provider)</li></ol>|
+|Exception Flow|4.1. Invalid Username<br/>&nbsp; 4.1.1 Notify User that username is invalid<br/>&nbsp; 4.1.2 Goto step 2<br/>4.2. Invalid Email<br/>&nbsp; 4.2.1 Notify User that email is invalid<br/>&nbsp; 4.2.2 Goto step 2<br/>4.3. Invalid Phone Number<br/>&nbsp; 4.3.1 Notify User that phone number is invalid<br/>&nbsp; 4.3.2 Goto step 2<br/>|
 |Constraints|Username must not already be in use, &ge;8 and &le;20 characters and contain no special characters and cannot be empty</br>Password must be &ge;5 and &le;20 characters, must not contain spaces|
-|Related User Stories|03.01.01 to 03.01.03|
+|Related User Stories|03.01.01 to 03.01.03, 03.04.01|
 
 <a name="03.02"></a>
 
@@ -298,16 +316,31 @@
 |TYPE|DESCRIPTION|
 |--- |--- |
 |ID|03.04|
-|Name|Login to Profile|
+|Name|Login to Profile on New Device|
 |Actors|Patient, Care Provider|
 |Goal|Let the User login to their Profile|
 |Trigger|User selects the "Login to Profile" option|
 |Precondition|User has created a Profile|
 |Postcondition|User successfully logs into the app with their Profile|
-|Basic Flow|<ol><li>User selects the "Login to Profile" option when app starts</li><li>System displays Login View</li><li>User fills in their email and password<li>System logs the User into the system</li></ol>|
-|Exception Flow|3.1. Email not found<br/>&nbsp; 3.1.1 Notify User that there is no profile associated with the given email<br/>&nbsp; 3.1.2 Goto step 3<br/>3.2. Invalid password<br/>&nbsp; 3.2.1 Notify User that the given password does not match with the given email<br/>&nbsp; 3.2.2 Goto step 3<br/>|
+|Basic Flow|<ol><li>User selects the "Login to Profile" option when app starts</li><li>System displays Login View</li><li>User enters the generated code of their profile<li>System logs the User into the system</li></ol>|
+|Exception Flow|3.1. Code not found<br/>&nbsp; 3.1.1 Notify User that there is no profile associated with the given code<br/>&nbsp; 3.1.2 Goto step 3<br/>|
 |Qualities|System responds within 1 second. If User is offline, System will indicate that the no network connection is established and that the System cannot retrieve information from online database.|
-|Related User Stories|03.01.01|
+|Related User Stories|03.05.01|
+
+<a name="03.05"></a>
+
+|TYPE|DESCRIPTION|
+|--- |--- |
+|ID|03.05|
+|Name|Generate Transfer User Code|
+|Actors|Patient, Care Provider|
+|Goal|Generates a code that allows the user to enable a new device|
+|Trigger|User selects the "Generate Transfer Code" button in view profile|
+|Precondition|User has a registered profile|
+|Postcondition|Code can be used to enable a new device|
+|Basic Flow|<ol><li>User selects the "Generate Transfer Code" button in view profile</li><li>System generates the transfer code</li></ol>|
+|Qualities|If the generated code is not used, the same code will appear the next time "Generate Transfer Code" is pressed. Else, a new code will be generated when "Generate Transfer Code" is pressed.|
+|Related User Stories|03.06.01|
 
 <a name="04.01"></a>
 
@@ -430,5 +463,5 @@
 |Precondition|App is not running before User starts app|
 |Postcondition|Splash art is displayed to the User|
 |Basic Flow|<ol><li>User selects the app icon in the home screen of the device.</li><li>System displays splash art for 1 second</li><li>System brings User to Login View</li></ol>|
-|Qualities|System displays the splash are for 1 second.|
+|Qualities|System displays the splash art for 1 second.|
 |Related User Stories|03.04|
