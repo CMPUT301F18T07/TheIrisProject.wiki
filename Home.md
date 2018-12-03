@@ -12,6 +12,7 @@ Project Part 4 Deliverables:
 * [Javadoc](https://cmput301f18t07.github.io/TheIrisProject/)
 
 Project Part 5 Deliverables:
+* [Use Cases](./Use-Cases)
 * [Addressing Feedback](./Addressing-Feedback-p5)
 * [Release Planning](./Release-Planning-p5)
 * [Reuse Statement](./Reuse-Statement-p5)
