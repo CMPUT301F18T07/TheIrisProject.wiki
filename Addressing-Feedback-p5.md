@@ -1,7 +1,7 @@
 Test Cases:
-1. Add more unit testing for geolocation
-2. Intent tests for implemented use cases
-3. Match use cases
+1. Add more unit testing for geolocation **fixed**
+2. Intent tests for implemented use cases **not able to fix due to time constraints. we prioritized finishing use cases instead**
+3. Match use cases **fixed**
 
 OOD:
 1. Use the box for comments/notes on the UML diagram. **fixed**
