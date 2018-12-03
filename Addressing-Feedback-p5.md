@@ -1,6 +1,6 @@
 Test Cases:
 1. Add more unit testing for geolocation **fixed**
-2. Intent tests for implemented use cases **we really wanted to work more on these but unfortunately we were not able to fix due to time constraints. we prioritized finishing use cases instead**
+2. Intent tests for implemented use cases **fixed most of these**
 3. Match use cases **fixed**
 
 OOD:
