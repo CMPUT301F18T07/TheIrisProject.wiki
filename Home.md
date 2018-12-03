@@ -10,3 +10,9 @@ Project Part 4 Deliverables:
 * [Reuse Statement](./Reuse-Statement)
 * [Project 4 UML + Feedback](./UML#p4uml)
 * [Javadoc](https://cmput301f18t07.github.io/TheIrisProject/)
+
+Project Part 5 Deliverables:
+* [Addressing Feedback](./Addressing-Feedback-p5)
+* [Release Planning](./Release-Planning-p5)
+* [Reuse Statement](./Reuse-Statement-p5)
+* [Project 4 UML + Feedback](./UML#p5uml)
