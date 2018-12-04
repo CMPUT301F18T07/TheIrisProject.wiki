@@ -1,11 +1,3 @@
-# STARTING APP INSTRUCTIONS
-1. Goto settings > app permissions
-2. Find Iris and goto the app page
-3. Click Permissions
-4. Enable all permissions
-5. Reload app
----
-
 Project Part 2 Deliverables:
 * [Use Cases](./Use-Cases)
 * [Interface Mockups](./Interface-Mockups)
