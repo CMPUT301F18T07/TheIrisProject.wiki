@@ -461,7 +461,7 @@
 |Goal|Display a splash art of app logo|
 |Trigger|User starts app|
 |Precondition|App is not running before User starts app|
-|Postcondition|Splash art is displayed to the User|
-|Basic Flow|<ol><li>User selects the app icon in the home screen of the device.</li><li>System displays splash art for 1 second</li><li>System brings User to Login View</li></ol>|
-|Qualities|System displays the splash art for 1 second.|
+|Postcondition|Splash animation is displayed to the User|
+|Basic Flow|<ol><li>User selects the app icon in the home screen of the device.</li><li>System displays splash animation for 4 seconds</li><li>System brings User to Login View if already not logged in, or their landing page if they are</li></ol>|
+|Qualities|System displays the splash animation for at least 4 seconds.|
 |Related User Stories|03.04|
